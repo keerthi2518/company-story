@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Company story from filings</title>
+  <meta name="description" content="A company's filings, told year by year. Demo with made-up data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <span class="product">Company story</span>
+      <button type="button" id="open-toggle" class="button" aria-expanded="false" aria-controls="opener">Open another file</button>
+    </div>
+  </header>
+
+  <section id="opener" class="opener" hidden aria-label="Open another filings file">
+    <div class="wrap">
+      <p>Choose a filings file in JSON format, or paste its contents. It is read in your browser and not uploaded.</p>
+      <label class="button" for="file">Choose file</label>
+      <input type="file" id="file" accept=".json,application/json" class="visually-hidden">
+      <label for="paste" class="paste-label">Or paste here</label>
+      <textarea id="paste" rows="5" spellcheck="false"></textarea>
+      <button type="button" id="paste-go" class="button primary">Show story</button>
+      <p class="examples">Try an example:
+        <button type="button" class="link" data-example="sample">Sample company</button>
+        <button type="button" class="link" data-example="empty">Empty file</button>
+        <button type="button" class="link" data-example="broken">Broken file</button>
+        <button type="button" class="link" data-example="long">40 years, long names</button>
+      </p>
+    </div>
+  </section>
+
+  <main id="story" class="wrap" aria-live="polite">
+    <p class="loading">Reading the filings…</p>
+  </main>
+
+  <footer class="wrap foot">
+    A take-home project. The sample company and all its figures are made up.
+  </footer>
+
+  <noscript><p class="wrap">This page needs JavaScript to read the filings.</p></noscript>
+  <script src="story.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
